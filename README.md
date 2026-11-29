@@ -130,6 +130,21 @@ O Ollama costuma iniciar automaticamente após a instalação. Caso não esteja 
 | Executar os testes | `.venv\Scripts\python -m pytest -q` |
 | Verificar status do backend e da IA local | Acessar `http://localhost:8000/api/saude` |
 | Listar modelos instalados no Ollama | `ollama list` |
+| Auditar a planilha de atrativos (somente leitura) | `.venv\Scripts\python scripts\auditar_base.py` |
+| Benchmark e qualidade (protocolo padronizado) | `.venv\Scripts\python scripts\avaliar_qualidade.py --experimento` |
+
+### Avaliação de qualidade e desempenho
+
+`scripts/avaliar_qualidade.py` roda o mesmo protocolo em qualquer máquina, para comparar os resultados da equipe:
+
+- registra o ambiente (SO, CPU, RAM, GPU, Python, modelos e commit);
+- executa 6 cenários fixos (C1–C6) nos modos `gemini`, `local` e `offline` (2 repetições, com aquecimento do Ollama);
+- testa a contingência do modo automático (com internet → Gemini + cache; sem internet → cache; sem cache → Llama; sem Ollama → plano B);
+- mede tempo total e por agente, consistência (horário, período, repetição, cobertura de interesses, título) e alucinação (ids fora da lista, nomes/horários inventados, JSON inválido do Verificador, remoções indevidas);
+- com `--experimento`, compara variantes do modo local (`OLLAMA_MAX_TOKENS` e modelos alternativos instalados).
+
+Requisitos: Ollama aberto e `GEMINI_API_KEY` no `.env` (sem a chave, o modo Gemini é pulado e registrado no relatório). O cache real não é alterado.
+Os resultados ficam em `backend/dados/avaliacao/`: `resultados_<maquina>.json` (dados brutos), `resumo_<maquina>.csv` (uma linha por execução, pronto para juntar com o da dupla) e `relatorio_<maquina>.md`.
 
 Para ativar o ambiente virtual diretamente no PowerShell:
 
@@ -156,4 +171,7 @@ npm run build     # gera o build de produção em frontend/dist, servido diretam
 - `backend/app/base_conhecimento.py` — leitura do CSV e busca por similaridade (TF-IDF / RAG).
 - `backend/app/main.py` — API FastAPI, cache e lógica de contingência.
 - `backend/tests/test_api.py` — testes automatizados da API (`pytest`).
+- `backend/scripts/auditar_base.py` — auditoria automática do `atrativos.csv` (duplicatas, horários, coordenadas, cobertura).
+- `backend/scripts/avaliar_qualidade.py` — protocolo padronizado de benchmark e qualidade das respostas.
+- `backend/dados/avaliacao/` — resultados do protocolo por máquina.
 - `frontend/src/App.jsx` — interface React (build compilado em `frontend/dist`).
