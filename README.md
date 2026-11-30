@@ -41,28 +41,29 @@ Na interface, a seção **"Opções da apresentação"** (abaixo do formulário)
 
 A planilha pode ser editada no Google Sheets ou no Excel e exportada como **CSV UTF-8 (separado por vírgula)**, mantendo exatamente os nomes das colunas. Após qualquer alteração, reinicie o servidor.
 
+- A base atual conta com **140 atrativos reais auditados** em Rio Verde (coordenadas verificadas com 6 casas decimais e horários conferidos no Google Maps).
 - Registros sem latitude, longitude ou horário de funcionamento são **ignorados** (o log do servidor lista eventuais registros descartados).
-- Linhas marcadas com `[EXEMPLO]` são dados fictícios para teste e podem ser removidas conforme os locais reais forem cadastrados.
-- Para montar roteiros de 3 dias sem repetição de locais, recomenda-se manter entre **40 e 50 atrativos** cadastrados.
+- Para manter a variedade em roteiros de 3 dias sem repetição de locais, recomenda-se manter pelo menos **40 a 50 atrativos** cadastrados.
 
 | Coluna | Obrigatória | Descrição e formato |
 |---|---|---|
-| `id` | sim | Identificador único: `001`, `002`… |
-| `nome` | sim | Nome do local (ex.: `Domah`) |
+| `id` | sim | Identificador único: `1`, `2`… |
+| `nome` | sim | Nome do local (ex.: `Dohma Gastrobar`) |
 | `categoria` | sim | Uma das opções: `gastronomia`, `barzinho`, `pesca`, `cachoeiras`, `parques`, `historia`, `cultura`, `danca`, `leitura`, `cafes`, `compras`, `esporte`, `vida_noturna` |
 | `descricao` | sim | Breve descrição (1 frase). É utilizada tanto na busca semântica quanto pelos agentes de IA |
 | `latitude`, `longitude` | sim | Coordenadas obtidas no Google Maps (ex.: `-17.7923` e `-50.9192`) |
 | `dias_funcionamento` | sim | Ex.: `todos os dias`, `ter a dom`, `qui a sab`, `sex,sab` |
 | `horario_abertura`, `horario_fechamento` | sim | Formato 24h (ex.: `07:00` e `17:00`; quando fecha após a meia-noite: `21:00` e `02:00`) |
-| `duracao_visita_min` | sim | Duração média estimada da visita, em minutos |
+| `duracao_visita_min` | sim | Duração média estimada da visita, em minutos (o agendador aplica permanência mínima confortável de ~120 min) |
 | `endereco`, `bairro` | não | Ex.: `Rua X, 123 · Centro` |
 | `tags` | não | Palavras-chave separadas por vírgula (`pôr do sol`, `crianças`, `música ao vivo`…). Locais com a tag **`pôr do sol`** são priorizados no fim da tarde |
 | `precisa_carro` | não | `sim` para locais afastados ou em zona rural que exigem carro |
-| `serve_refeicao` | não | `almoco` ou `jantar` (evita sugerir outro restaurante em seguida quando o local já oferece refeição) |
+| `serve_refeicao` | não | `nao`, `almoco`, `jantar` ou `almoco_e_jantar` (evita sugerir outro restaurante em seguida quando o local já oferece refeição) |
 | `nota_google`, `total_avaliacoes` | não | Avaliação no Google Maps (ex.: `4.7` e `820`) |
+| `instagram` | não | Perfil oficial no Instagram (ex.: `@duquepizzariarv`) |
 | `fonte`, `verificado_em` | não | Origem da informação e data da última conferência |
 
-**Avaliações:** quando preenchidas na planilha, o roteiro exibe apenas a nota e a quantidade de avaliações, sem armazenar comentários nem vincular a links externos do Google Maps.
+**Avaliações e rotas:** cada parada exibe sempre a **Avaliação no Google** (nota e quantidade de avaliações, sem armazenar comentários) e botões de **rota no Google Maps** (por parada e rota completa do dia). O sistema verifica a conexão real via `GET /api/conexao` e, caso esteja sem internet, exibe os botões de rota em **cinza e desabilitados** com o aviso *"Sem conexão com a internet"*.
 
 ---
 
@@ -72,11 +73,11 @@ A planilha pode ser editada no Google Sheets ou no Excel e exportada como **CSV 
 
 | Componente | Implementação no sistema |
 |---|---|
-| **Entrada do usuário (User Prompt)** | Formulário com interesses, quantidade de dias, dia da semana, períodos e observações adicionais |
+| **Entrada do usuário (User Prompt)** | Formulário com interesses (incluindo modal agrupado com 11 estilos de gastronomia), quantidade de dias, dia da semana, períodos e observações adicionais |
 | **Instruções base (System Prompt)** | Persona, regras e formato de saída definidos para cada agente em `backend/app/agentes.py` |
 | **Orquestração multiagente** | **CrewAI** com 3 agentes em sequência: **Pesquisador → Planejador → Verificador** (Chain-of-Verification) |
 | **Memória** | Passagem de contexto entre os agentes na execução e cache persistente de roteiros já gerados |
-| **Ferramentas (Tools)** | Funções determinísticas para consulta na base, cálculo de distâncias/trajetos e encaixe nos horários de funcionamento |
+| **Ferramentas (Tools)** | Funções determinísticas para consulta na base, cálculo de distâncias/trajetos (saindo do Centro e entre paradas, de carro e a pé), permanência de ~2h e encaixe nos horários de funcionamento |
 | **Base de Conhecimento (RAG)** | Planilha de atrativos vetorizada com **TF-IDF** e consultada por similaridade |
 | **Modelos de linguagem** | **Gemini** como modelo principal e **Llama** (open source, via Ollama) como contingência offline |
 
@@ -84,8 +85,8 @@ A planilha pode ser editada no Google Sheets ou no Excel e exportada como **CSV 
 
 | Tipo de agente | Papel no sistema |
 |---|---|
-| **Baseado em Utilidade** | O Pesquisador e a função de utilidade (`backend/app/planejador.py`) atribuem uma nota de 0 a 100 a cada local: **afinidade com o perfil (50%) + avaliação no Google (25%) + proximidade (25%)**, priorizando os candidatos mais bem pontuados |
-| **Baseado em Objetivos** | O Planejador organiza as paradas para preencher os dias e períodos selecionados respeitando horários de funcionamento e deslocamentos |
+| **Baseado em Utilidade** | O Pesquisador e a função de utilidade (`backend/app/planejador.py`) atribuem uma nota de 0 a 100 a cada local: **afinidade com o perfil (40%) + avaliação no Google [70% nota + 30% volume de avaliações] (40%) + proximidade (20%)**, escolhendo **1 local por categoria por dia** e oferecendo **2 alternativas interativas** para troca |
+| **Baseado em Objetivos** | O Planejador organiza as paradas nos dias e períodos selecionados respeitando horários de funcionamento, deslocamentos e tempo livre (com modal proativo quando a 1ª parada abre mais tarde e banner no topo com sugestão de períodos abertos quando um interesse não funciona no horário pedido) |
 | **Reativo com Estado** | O cache identifica combinações já solicitadas e retorna o roteiro correspondente de imediato |
 | **Reativo Simples** | O plano B por regras seleciona atrativos com lógica determinística (horário aberto + encaixe no tempo disponível) |
 
@@ -129,8 +130,14 @@ O Ollama costuma iniciar automaticamente após a instalação. Caso não esteja 
 | Executar com reload automático | `.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000` |
 | Executar os testes | `.venv\Scripts\python -m pytest -q` |
 | Verificar status do backend e da IA local | Acessar `http://localhost:8000/api/saude` |
+| Verificar conectividade externa (usado pelos botões de rota) | Acessar `http://localhost:8000/api/conexao` |
 | Listar modelos instalados no Ollama | `ollama list` |
 | Auditar a planilha de atrativos (somente leitura) | `.venv\Scripts\python scripts\auditar_base.py` |
+| Auditar e corrigir coordenadas via Google Maps | `.venv\Scripts\python scripts\auditar_coordenadas.py` (use `--aplicar` para salvar) |
+| Auditar horários e status (ativo/fechado) via Google Maps | `.venv\Scripts\python scripts\auditar_horarios.py` |
+| Coletar restaurantes (presenciais) via Google Maps | `.venv\Scripts\python scripts\coletar_gastronomia.py` |
+| Coletar arenas e espaços esportivos via Google Maps | `.venv\Scripts\python scripts\coletar_esporte.py` |
+| Verificar bios do Instagram (presencial × delivery) | `.venv\Scripts\python scripts\verificar_instagram.py` |
 | Benchmark e qualidade (protocolo padronizado) | `.venv\Scripts\python scripts\avaliar_qualidade.py --experimento` |
 
 ### Avaliação de qualidade e desempenho
@@ -172,6 +179,11 @@ npm run build     # gera o build de produção em frontend/dist, servido diretam
 - `backend/app/main.py` — API FastAPI, cache e lógica de contingência.
 - `backend/tests/test_api.py` — testes automatizados da API (`pytest`).
 - `backend/scripts/auditar_base.py` — auditoria automática do `atrativos.csv` (duplicatas, horários, coordenadas, cobertura).
+- `backend/scripts/auditar_coordenadas.py` — auditoria e correção de latitude/longitude via Google Maps API.
+- `backend/scripts/auditar_horarios.py` — conferência de horários de funcionamento e status ativo/fechado via Google Maps API.
+- `backend/scripts/coletar_gastronomia.py` — coleta de restaurantes presenciais por culinária via Google Maps API.
+- `backend/scripts/coletar_esporte.py` — coleta de arenas, quadras, estádio e clubes esportivos via Google Maps API.
+- `backend/scripts/verificar_instagram.py` — verificação de perfis/bios no Instagram para separar atendimento presencial de só-delivery.
 - `backend/scripts/avaliar_qualidade.py` — protocolo padronizado de benchmark e qualidade das respostas.
 - `backend/dados/avaliacao/` — resultados do protocolo por máquina.
-- `frontend/src/App.jsx` — interface React (build compilado em `frontend/dist`).
+- `frontend/src/App.jsx` — interface React com modais de gastronomia, progresso e sugestão de tempo livre, troca de alternativas e rotas no Google Maps (build compilado em `frontend/dist`).
