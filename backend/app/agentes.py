@@ -21,7 +21,7 @@ from typing import Dict, List, Tuple
 from crewai import LLM, Agent, Crew, Process, Task
 
 from .base_conhecimento import BaseAtrativos, normalizar
-from .modelos import DIAS_SEMANA, INTERESSES, NOMES_DIAS, PERIODOS, Etapa, Perfil, Roteiro
+from .modelos import DIAS_SEMANA, INTERESSES, NOMES_DIAS, PERIODOS, TIPOS_GASTRONOMIA, Etapa, Perfil, Roteiro
 from .planejador import agendar, candidatos_diversos, janelas, montar_roteiro, titulo_padrao
 
 
@@ -109,7 +109,14 @@ def _tabela(registros: List[dict], curta: bool = False) -> str:
 
 
 def _descricao_perfil(p: Perfil) -> str:
-    interesses = [INTERESSES[i]["nome"] for i in p.interesses if i in INTERESSES]
+    interesses = []
+    for i in p.interesses:
+        if i in INTERESSES:
+            if i == "gastronomia" and p.tipos_gastronomia:
+                sub = [TIPOS_GASTRONOMIA[t]["nome"] for t in p.tipos_gastronomia if t in TIPOS_GASTRONOMIA]
+                interesses.append(f"Gastronomia ({', '.join(sub)})" if sub else INTERESSES[i]["nome"])
+            else:
+                interesses.append(INTERESSES[i]["nome"])
     if p.outro:
         interesses.append(f"outro: {p.outro}")
     dia = NOMES_DIAS[DIAS_SEMANA.index(p.dia_semana)] if p.dia_semana in DIAS_SEMANA else "sexta-feira"
@@ -274,7 +281,8 @@ def gerar_roteiro_com_agentes(base: BaseAtrativos, perfil: Perfil,
         blocos, avisos = agendar(base, perfil, prioridades, periodo_preferido, motivos, reserva)
 
     titulo = str(final.get("titulo") or "").strip()
-    if local or not titulo or _cita_outro_dia(titulo, perfil):
+    outra_cidade = any(c in normalizar(titulo) for c in ("goiania", "brasilia", "anapolis", "jatai", "caldas novas"))
+    if local or not titulo or _cita_outro_dia(titulo, perfil) or outra_cidade:
         titulo = titulo_padrao(perfil, blocos)  # modelo pequeno costuma errar detalhes no título
     roteiro = montar_roteiro(
         blocos, titulo,

@@ -12,12 +12,12 @@ import math
 from typing import Dict, List, Optional
 
 from .base_conhecimento import BaseAtrativos, distancia_km, normalizar, para_hhmm, para_minutos, trajeto
-from .modelos import DIAS_SEMANA, INTERESSES, NOMES_DIAS, PERIODOS, Bloco, Parada, Perfil, Roteiro
+from .modelos import DIAS_SEMANA, INTERESSES, NOMES_DIAS, PERIODOS, TIPOS_GASTRONOMIA, Bloco, Parada, Perfil, Roteiro
 
-CATEGORIAS_REFEICAO = {"gastronomia", "jantar"}
+CATEGORIAS_REFEICAO = {"gastronomia"}
 TOLERANCIA_MIN = 30
 POR_DO_SOL_MIN = 17 * 60  # chegada nos lugares de pôr do sol a partir das 17h  # a última parada de um período pode passar até 30 min do horário de fim
-NOMES_CATEGORIAS = {k: v["nome"] for k, v in INTERESSES.items()}
+NOMES_CATEGORIAS = {**{k: v["nome"] for k, v in INTERESSES.items()}, "danca": "Dança", "leitura": "Leitura"}
 
 
 # ---------------------------------------------------------------- função de utilidade
@@ -54,8 +54,17 @@ def janelas(perfil: Perfil) -> List[dict]:
     return lista
 
 
+def _combina_tipo_gastronomia(r: dict, tipo: str) -> bool:
+    info = TIPOS_GASTRONOMIA.get(tipo)
+    if not info:
+        return False
+    texto = normalizar(f"{r.get('nome', '')} {r.get('tags', '')} {r.get('descricao', '')}")
+    return any(normalizar(t) in texto for t in info["termos"].split() if len(t) >= 4)
+
+
 def consulta_do_perfil(perfil: Perfil) -> str:
     termos = [INTERESSES[i]["termos"] for i in perfil.interesses if i in INTERESSES]
+    termos += [TIPOS_GASTRONOMIA[t]["termos"] for t in perfil.tipos_gastronomia if t in TIPOS_GASTRONOMIA]
     return " ".join(termos + [perfil.outro, perfil.observacoes])
 
 
@@ -67,16 +76,31 @@ def candidatos_diversos(base: BaseAtrativos, perfil: Perfil, k: int = 30) -> Lis
     """Recupera lugares da base (RAG) garantindo que CADA interesse marcado apareça,
     intercalando os melhores de cada um (1º de pesca, 1º de cachoeira, ..., 2º de pesca...)."""
     listas = []
+    texto_livre = f"{perfil.outro} {perfil.observacoes}".strip()
+    if texto_livre:
+        # O que o visitante escreveu explicitamente (ex.: "gosto de rock", "sorvete") tem prioridade máxima
+        cats_alvo = categorias_do_perfil(perfil) or None
+        listas.append(base.buscar(texto_livre, cats_alvo, k=6))
+        if cats_alvo:
+            listas.append(base.buscar(texto_livre, None, k=6))
+    tipos_gastro = [t for t in perfil.tipos_gastronomia if t in TIPOS_GASTRONOMIA]
     for i in perfil.interesses:
         if i in INTERESSES:
+            if i == "gastronomia" and tipos_gastro:
+                for t in tipos_gastro:
+                    achados = base.buscar(TIPOS_GASTRONOMIA[t]["termos"] + " " + perfil.observacoes, ["gastronomia"], k=12)
+                    exatos = [a for a in achados if a["categoria"] == "gastronomia" and _combina_tipo_gastronomia(a, t)]
+                    # Garante que lugares exatos da culinária escolhida venham no topo
+                    if not exatos:
+                        exatos = [r for r in base.todos() if r["categoria"] == "gastronomia" and _combina_tipo_gastronomia(r, t)]
+                    listas.append(exatos or [a for a in achados if a["categoria"] == "gastronomia"][:3])
+                continue
             cats = INTERESSES[i]["categorias"]
-            achados = base.buscar(INTERESSES[i]["termos"] + " " + perfil.observacoes, cats, k=8)
+            consulta_i = f"{perfil.observacoes} {perfil.observacoes} {INTERESSES[i]['termos']}".strip()
+            achados = base.buscar(consulta_i, cats, k=8)
             if cats:
                 achados = [a for a in achados if a["categoria"] in cats] or achados[:2]
             listas.append(achados)
-    texto_livre = f"{perfil.outro} {perfil.observacoes}".strip()
-    if texto_livre:
-        listas.append(base.buscar(texto_livre, None, k=6))
     resultado, vistos = [], set()
     for rodada in range(max((len(l) for l in listas), default=0)):
         for lista in listas:
@@ -84,9 +108,13 @@ def candidatos_diversos(base: BaseAtrativos, perfil: Perfil, k: int = 30) -> Lis
                 resultado.append(lista[rodada])
                 vistos.add(lista[rodada]["id"])
     for extra in base.buscar(consulta_do_perfil(perfil), categorias_do_perfil(perfil), k=k):
-        if extra["id"] not in vistos:
-            resultado.append(extra)
-            vistos.add(extra["id"])
+        if extra["id"] in vistos:
+            continue
+        # Se o visitante escolheu tipos específicos de gastronomia, não fura a fila com outros restaurantes
+        if tipos_gastro and extra["categoria"] == "gastronomia" and not any(_combina_tipo_gastronomia(extra, t) for t in tipos_gastro):
+            continue
+        resultado.append(extra)
+        vistos.add(extra["id"])
     return resultado[:k]
 
 
@@ -167,7 +195,7 @@ def agendar(base: BaseAtrativos, perfil: Perfil, prioridades: List[str],
 
 def _parada(r: dict, ordem: int, chegada: int, saida: int, desloc: int, desloc_txt: str, motivo: str,
             util: Optional[dict] = None) -> Parada:
-    refeicao = r["serve_refeicao"] or ("almoco" if r["categoria"] == "gastronomia" else "jantar" if r["categoria"] == "jantar" else "")
+    refeicao = r["serve_refeicao"] or ("almoco" if r["categoria"] == "gastronomia" else "")
     return Parada(
         ordem=ordem, atrativo_id=r["id"], nome=r["nome"], categoria=r["categoria"],
         categoria_nome=NOMES_CATEGORIAS.get(r["categoria"], r["categoria"].replace("_", " ").capitalize()),

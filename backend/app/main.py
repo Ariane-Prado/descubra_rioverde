@@ -64,6 +64,7 @@ def _internet_ok() -> bool:
 def _chave(perfil: Perfil) -> str:
     dados = perfil.model_dump(exclude={"modo"})
     dados["interesses"] = sorted(dados["interesses"])
+    dados["tipos_gastronomia"] = sorted(dados.get("tipos_gastronomia", []))
     dados["periodos"] = sorted(dados["periodos"])
     for campo in ("outro", "observacoes"):
         dados[campo] = dados[campo].strip().lower()

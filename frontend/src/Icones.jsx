@@ -6,6 +6,7 @@ const caminhos = {
   cachoeiras: <><path d="M4 21l6-12 4 7 2-3 4 8z" /><path d="M14 4v6" /><path d="M12 8c1 1 3 1 4 0" /></>,
   parques: <><path d="M12 22v-7" /><path d="M7 15h10l-5-12z" /><path d="M3 22h18" /></>,
   historia: <><path d="M12 2v6m-3-3h6" /><path d="M6 22V12l6-4 6 4v10z" /><path d="M10 22v-5h4v5" /></>,
+  cultura: <><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z" /><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z" /></>,
   cafes: <><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3" /></>,
   compras: <><path d="M5 8h14l-1 13H6z" /><path d="M9 8a3 3 0 0 1 6 0" /></>,
   jantar: <><path d="M3 11h18M5 11c0 5 3 9 7 9s7-4 7-9" /><path d="M8 7c0-2 1-3 2-3M12 7c0-2 1-3 2-3" /></>,

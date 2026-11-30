@@ -10,12 +10,25 @@ const BLOCOS = [
   { id: 'cachoeiras', nome: 'Cachoeiras', sub: 'banho e trilhas' },
   { id: 'parques', nome: 'Parques e lagos', sub: 'caminhadas ao ar livre' },
   { id: 'historia', nome: 'História e fé', sub: 'igrejas e patrimônio' },
+  { id: 'cultura', nome: 'Cultura e artes', sub: 'teatro, leitura e dança' },
   { id: 'cafes', nome: 'Cafés e doces', sub: 'pra uma pausa' },
   { id: 'compras', nome: 'Compras', sub: 'shopping e feiras' },
-  { id: 'jantar', nome: 'Jantar especial', sub: 'pra fechar o dia' },
   { id: 'esporte', nome: 'Esporte', sub: 'clubes e quadras' },
   { id: 'familia', nome: 'Em família', sub: 'passeio com crianças' },
   { id: 'outro', nome: 'Outro', sub: 'escreva o que procura' },
+]
+const TIPOS_GASTRONOMIA = [
+  ['caseira', 'Caseira / Goiana'],
+  ['churrasco', 'Churrasco'],
+  ['hamburguer', 'Hambúrguer'],
+  ['pizza', 'Pizza'],
+  ['japonesa', 'Japonesa'],
+  ['mexicana', 'Mexicana'],
+  ['italiana', 'Italiana / Massas'],
+  ['portuguesa', 'Portuguesa'],
+  ['pastelaria', 'Pastelaria'],
+  ['peixes', 'Peixes'],
+  ['arabe', 'Árabe'],
 ]
 const DIAS = [['seg', 'Seg'], ['ter', 'Ter'], ['qua', 'Qua'], ['qui', 'Qui'], ['sex', 'Sex'], ['sab', 'Sáb'], ['dom', 'Dom']]
 const PERIODOS = [
@@ -53,7 +66,7 @@ function Segmentado({ opcoes, valor, aoMudar, rotulo }) {
 
 export default function App() {
   const [perfil, setPerfil] = useState({
-    interesses: [], outro: '', dias: 1, dia_semana: hoje, periodos: ['manha', 'tarde'],
+    interesses: [], tipos_gastronomia: [], outro: '', dias: 1, dia_semana: hoje, periodos: ['manha', 'tarde'],
     observacoes: '', modo: 'agentes',
   })
   const [resposta, setResposta] = useState(null)
@@ -74,13 +87,19 @@ export default function App() {
     ...p, [campo]: p[campo].includes(id) ? p[campo].filter((x) => x !== id) : [...p[campo], id],
   }))
   const outroMarcado = perfil.interesses.includes('outro')
+  const gastroMarcado = perfil.interesses.includes('gastronomia')
 
   async function montar(e) {
     e.preventDefault()
     if (perfil.periodos.length === 0) { setErro('Escolha pelo menos um período.'); return }
     setErro(''); setCarregando(true); setPasso(0)
     try {
-      const corpo = { ...perfil, interesses: perfil.interesses.filter((i) => i !== 'outro'), outro: outroMarcado ? perfil.outro : '' }
+      const corpo = {
+        ...perfil,
+        interesses: perfil.interesses.filter((i) => i !== 'outro'),
+        tipos_gastronomia: gastroMarcado ? perfil.tipos_gastronomia : [],
+        outro: outroMarcado ? perfil.outro : '',
+      }
       const r = await fetch(`${API}/api/roteiro`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
       if (!r.ok) throw new Error('O sistema não conseguiu montar o roteiro. Tente de novo.')
       setResposta(await r.json()); setDiaAberto(1); window.scrollTo(0, 0)
@@ -120,6 +139,22 @@ export default function App() {
               )
             })}
           </div>
+          {gastroMarcado && (
+            <div className="subopcoes" role="group" aria-label="Tipos de gastronomia">
+              <p className="rotulo"><b>Qual tipo de comida você prefere?</b><span>opcional · pode marcar vários</span></p>
+              <div className="chips">
+                {TIPOS_GASTRONOMIA.map(([id, nome]) => {
+                  const on = perfil.tipos_gastronomia.includes(id)
+                  return (
+                    <button type="button" key={id} className={on ? 'chip on' : 'chip'} aria-pressed={on}
+                      onClick={() => alternar('tipos_gastronomia', id)}>
+                      {nome}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
           {outroMarcado && (
             <label className="outro">
               <span>Outro:</span>
