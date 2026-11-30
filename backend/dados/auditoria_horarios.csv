@@ -1,0 +1,141 @@
+﻿id,nome,categoria,situacao,dias_atual,horario_atual,dias_maps,horario_maps,obs
+16,"Parque Interlagos Walderes Sousa de Oliveira ""Dezinho""",parques,DIVERGENTE,todos os dias,00:00-23:59,todos os dias,08:00-23:00,
+20,Parque Governador Mauro Borges Teixeira,parques,DIVERGENTE,todos os dias,00:00-23:59,todos os dias,05:30-22:30,
+23,Praça 5 de Agosto,parques,DIVERGENTE,todos os dias,00:00-23:59,seg a sab,09:00-18:30,"seg a sex 09:00-18:30, sab 09:00-13:00"
+28,Igreja Matriz de Nossa Senhora das Dores,historia,DIVERGENTE,ter a dom,11:30-20:30,ter a sex,11:30-20:30,"ter,qui,sex 11:30-13:00, qua 11:30-13:00 e 19:00-20:30"
+44,Mr Black Café - Cafeteria,cafes,DIVERGENTE,todos os dias,10:00-22:00,seg a sab,10:00-22:00,dom 12:00-21:00
+46,Padaria LaGio Canaã,cafes,DIVERGENTE,todos os dias,06:00-20:00,seg a sab,06:00-20:00,dom 06:00-12:00
+47,Padaria e Pizzaria LaGio Gameleira,cafes,DIVERGENTE,todos os dias,06:00-23:00,ter a dom,06:00-23:00,seg 06:00-19:00
+49,Panificadora Pandorê (Morada do Sol),cafes,DIVERGENTE,todos os dias,06:00-21:00,seg a sex,06:00-21:00,"sab 06:00-20:00, dom 06:00-12:00"
+50,Pandorê Unidade 2 (Parque dos Buritis),cafes,DIVERGENTE,todos os dias,06:00-21:00,seg a sab,06:00-21:00,dom 06:00-12:00
+51,Via Sabor,cafes,DIVERGENTE,todos os dias,06:00-20:00,seg a sab,06:00-20:00,dom 07:00-12:00
+56,Açaí do Ninja Rio Verde,cafes,DIVERGENTE,todos os dias,12:00-22:00,todos os dias,12:00-23:00,"seg a sab 12:00-22:00, dom 14:00-23:00"
+64,Finnegans Gastronomia,barzinho,DIVERGENTE,todos os dias,11:00-01:00,todos os dias,11:00-02:00,seg 11:00-14:00; ter e qua 11:00-14:00 e 18:00-00:00; qui e sex 11:00-14:00 e 18:00-01:00; sab 11:00-15:00 e 17:00-02:00; dom 17:00-00:00
+87,La Brasa Burger - Hamburgueria em Rio Verde,gastronomia,DIVERGENTE,todos os dias,17:00-23:30,todos os dias,11:00-23:30,"seg 11:00-14:00, ter a sab 11:00-14:00 e 17:00-23:30, dom 17:00-23:30"
+88,Manbas Hamburgueria,gastronomia,DIVERGENTE,ter a dom,18:30-23:00,ter a dom,11:00-23:00,dois turnos: ter a qui 11:00-14:30 e 18:30-22:30; sex a dom 11:00-14:30 e 18:30-23:00
+95,Antonietta Lounge e Garden,vida_noturna,DIVERGENTE,qui a dom,23:00-05:00,qui a dom,17:00-05:00,"qui a sab 23:00-05:00, dom 17:00-00:30"
+97,Lux Lounge.,vida_noturna,DIVERGENTE,qua a dom,18:00-01:00,qua a dom,17:00-01:00,"qua a sex 18:00-01:00, sab 17:00-00:00, dom 24 horas"
+102,Feira Coberta Vila Amália,compras,DIVERGENTE,sab a dom,07:00-13:00,sab a dom,07:00-00:00,no maps consta sab e dom 07:00-00:00
+105,Feira Livre Bairro Popular (Noturna),compras,DIVERGENTE,qua,14:00-22:00,"qua,dom",06:00-22:00,"qua 17:00-22:00, dom 06:00-12:30"
+106,Feira Livre Morada do Sol,compras,DIVERGENTE,qui,14:00-22:00,qui,16:00-20:30,
+107,Feira Livre Vila Borges,compras,DIVERGENTE,qui,14:00-22:00,todos os dias,00:00-23:59,no maps consta 24 horas todos os dias
+114,Studio de Dança Groovarte,danca,DIVERGENTE,ter a qui,14:00-21:00,"ter,qui",00:00-23:59,Consta no Google Maps como aberto 24 horas na terça e quinta-feira
+117,AABB Rio Verde-GO,esporte,DIVERGENTE,ter a dom,09:00-21:00,ter a dom,08:00-22:00,"Ter a sex 13:00-22:00, sab 09:00-21:00 e dom 08:00-19:00"
+119,Nacho Man Rio Verde - Restaurante Mexicano,gastronomia,DIVERGENTE,todos os dias,18:30-23:00,todos os dias,18:30-23:30,Seg a qui e dom 18:30-23:00; sex e sab 18:30-23:30
+135,Esfihibs Rio Verde,gastronomia,DIVERGENTE,todos os dias,15:00-22:00,todos os dias,15:00-23:00,"seg a sex 15:00-22:00, sab e dom 16:00-23:00"
+137,Nelore Steak House,gastronomia,DIVERGENTE,todos os dias,10:00-00:00,todos os dias,10:00-01:00,"seg a qui em 2 turnos (10:00-14:00 e 17:00-00:00), sex e sab 10:00-01:00, dom 10:00-16:00"
+1,Cachoeira da Judite,cachoeiras,SEM_HORARIO,todos os dias,00:00-23:59,,,Sem horario oficial no Google Maps
+9,Pesque e pague Coqueiros,pesca,SEM_HORARIO,sab a dom,08:00-18:00,,,Sem horario oficial no Google Maps
+11,Pesque Pague P P,pesca,SEM_HORARIO,sab a dom,08:00-18:00,,,Sem horario oficial de funcionamento cadastrado no Google Maps
+18,Praça Popular,parques,SEM_HORARIO,todos os dias,00:00-23:59,,,Sem horario oficial de funcionamento cadastrado no Google Maps
+19,Praça do Parque das Laranjeiras,parques,SEM_HORARIO,todos os dias,00:00-23:59,,,Sem horario oficial de funcionamento cadastrado no Google Maps
+27,Igreja de São Sebastião,historia,SEM_HORARIO,todos os dias,08:00-18:00,,,
+30,Casarão Dona Ambrosina,historia,SEM_HORARIO,seg a sex,08:00-17:00,,,
+61,Dohma Gastrobar,barzinho,SEM_HORARIO,qui a dom,18:00-01:00,,,sem horario de funcionamento informado no perfil do google maps
+103,Feira Livre Jardim América,compras,SEM_HORARIO,seg,14:00-22:00,sem horario,,sem pagina oficial com horario no maps
+104,Feira Livre Vila Mutirão,compras,SEM_HORARIO,ter,14:00-22:00,sem horario,,sem pagina oficial com horario no maps
+108,Feira Livre Valdeci Pires / Liberdade,compras,SEM_HORARIO,sex,14:00-22:00,sem horario,,local cadastrado no maps mas sem horario especificado
+109,Feira Livre Bairro Veneza,compras,SEM_HORARIO,sab,14:00-22:00,sem horario,,sem pagina oficial com horario no maps
+110,Feira Livre Bairro Promissão,compras,SEM_HORARIO,sab,14:00-22:00,,,Sem horário de funcionamento cadastrado no Google Maps
+111,Feira Livre Jardim Floresta,compras,SEM_HORARIO,sab,14:00-22:00,,,Local não encontrado com cadastro no Google Maps
+112,Feira Livre Vila Moreira Ataídes / Vila Menezes,compras,SEM_HORARIO,dom,06:00-13:00,,,Local não encontrado com cadastro no Google Maps
+145,Estádio Mozart Veloso do Carmo,esporte,SEM_HORARIO,todos os dias,08:00-22:00,,,sem horario no Google Maps
+2,Cachoeira São Tomaz (Pousada São Tomaz),cachoeiras,OK,sab a dom,08:00-17:00,sab a dom,08:00-17:00,
+3,Cachoeira da Laje Rio Verde Goiás,cachoeiras,OK,todos os dias,08:00-21:00,todos os dias,08:00-21:00,
+4,Cachoeira do Cabeleira,cachoeiras,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+5,Cachoeira Água Limpa,cachoeiras,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+6,Pesqueiro Estância Igrejinha,pesca,OK,todos os dias,09:00-21:00,todos os dias,09:00-21:00,"seg a sex 10:00-21:00, sab e dom 09:00-19:00"
+7,Pesque e Pague Ideal Rio Verde Go,pesca,OK,qua a dom,09:00-19:00,qua a dom,09:00-19:00,
+8,Pesque Pague Cabritinho,pesca,OK,todos os dias,09:00-20:00,todos os dias,09:00-20:00,
+10,Pesque Pague Douradinho,pesca,OK,ter a dom,08:00-19:00,ter a dom,08:00-19:00,
+12,Pesque Pague & Eventos Mangueira,pesca,OK,todos os dias,08:00-23:00,todos os dias,08:00-23:00,
+13,Pesque pague do chinês,pesca,OK,sab a dom,08:00-18:30,sab a dom,08:00-18:30,
+14,Parque Ecológico de Rio Verde,parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+15,Espelho D'Água de Rio Verde - GO,parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+17,"Parque Engracia Vaz ""Dona Nega""",parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+21,Parque Lauro Martins Filho,parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+22,Praça Morada do Sol,parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+24,Praça da Matriz (Plácido de Castro),parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+25,Praça Gonzaga Jaime,parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+26,Praça Rodezir Baylão,parques,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+29,Palácio da Intendência,historia,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+31,Igrejinha da Serra,historia,OK,dom,09:00-16:00,dom,09:00-16:00,
+32,Cristo Redentor Rio Verde,historia,OK,todos os dias,00:00-23:59,todos os dias,00:00-23:59,
+34,Casarão Frederico Gonzaga Jaime,historia,OK,seg a sex,08:00-17:00,seg a sex,08:00-17:00,almoço 11:00-13:00
+35,Sorveteria Itália (Italyan Sorvetes),cafes,OK,todos os dias,14:00-23:00,todos os dias,14:00-23:00,
+36,Gelato Borelli Rio Verde,cafes,OK,todos os dias,12:00-22:00,todos os dias,12:00-22:00,
+37,Villa Café,cafes,OK,seg a sab,09:00-19:00,seg a sab,09:00-19:00,sab fecha 17:00
+38,Trilhas da Amazônia Rio Verde,cafes,OK,todos os dias,12:00-21:00,todos os dias,12:00-21:00,
+41,Milho Verde e CIA,cafes,OK,todos os dias,07:00-22:00,todos os dias,07:00-22:00,dom fecha 18:00
+42,Cafeteria Mais 1 Café - Rio Verde (Parque Solar do Agreste),cafes,OK,todos os dias,07:00-19:00,todos os dias,07:00-19:00,dom abre 08:00
+43,Amarcafé,cafes,OK,seg a sab,09:00-19:00,seg a sab,09:00-19:00,
+48,Panificadora Pão de Ouro,cafes,OK,seg a sab,06:00-19:00,seg a sab,06:00-19:00,
+52,Donana Padaria Artesanal,cafes,OK,seg a sab,08:30-19:00,seg a sab,08:30-19:00,
+53,The Best Açaí Rio Verde (Jardim Goiás),cafes,OK,todos os dias,12:00-22:00,todos os dias,12:00-22:00,
+54,The Best Açaí Morada do Sol,cafes,OK,todos os dias,12:00-22:00,todos os dias,12:00-22:00,
+55,Açaiteria Club,cafes,OK,todos os dias,11:00-23:00,todos os dias,11:00-23:00,"seg a sex 11:00-22:00, sab e dom 11:00-23:00"
+57,Pamonharia Ki-Delicia,cafes,OK,seg a sex,09:00-17:00,seg a sex,09:00-17:00,
+59,Pamonhas Pioneira,cafes,OK,seg a sab,08:00-18:00,seg a sab,08:00-18:00,"seg a sex 08:00-18:00, sab 09:00-14:00"
+60,Pamonharia Bom Sabor Bandeirante,cafes,OK,seg a sab,10:30-17:30,seg a sab,10:30-17:30,
+62,Porks - Rio Verde,barzinho,OK,"ter, qui a dom",18:00-01:00,"ter,qui a dom",18:00-01:00,"ter, qui e dom 18:00-00:00, sex e sab 18:00-01:00"
+63,Stur Bier,barzinho,OK,sex a sab,19:00-00:00,sex a sab,19:00-00:00,
+65,The Haus Pub,barzinho,OK,sab,19:30-02:00,sab,19:30-02:00,
+66,Republika Bar,barzinho,OK,seg a sab,18:00-02:00,seg a sab,18:00-02:00,"seg a qua 18:00-00:00, qui e sex 18:00-02:00, sab 18:30-01:00, dom fechado"
+67,Almada Gastrobar,barzinho,OK,todos os dias,17:00-00:00,todos os dias,17:00-00:00,"seg a sex 17:00-00:00, sab 11:00-00:30, dom 11:00-17:00"
+68,Gaúcho Bar | Restaurante | Petiscaria,barzinho,OK,todos os dias,10:30-23:30,todos os dias,10:30-23:30,"seg a sab 10:30-23:30, dom 18:30-23:30"
+69,Zero Grau Beer,barzinho,OK,todos os dias,11:00-01:00,todos os dias,11:00-01:00,"dois turnos ter a sex (11:00-14:00 e 16:00-23:30/01:00), seg 11:00-23:30, sab 11:00-01:00, dom 16:00-23:00"
+71,Gramadinho Bar e Restaurante,barzinho,OK,ter a dom,11:00-01:00,ter a dom,11:00-01:00,"dois turnos ter a sab (11:00-14:30 e 18:00-01:00), dom apenas 11:00-14:30, seg fechado"
+72,Gramado Pizzaria e Churrascaria,gastronomia,OK,ter a dom,11:00-23:00,ter a dom,11:00-23:00,"dois turnos ter a dom (11:00-14:00/14:30 e 18:30-23:00), seg fechado"
+73,Churrascaria Tarantella,gastronomia,OK,todos os dias,11:00-00:00,todos os dias,11:00-00:00,"dois turnos seg a sab (11:00-14:00/16:00 e 18:00-00:00), dom apenas 11:00-14:00"
+74,Picanha's Bar & Restaurante,gastronomia,OK,"seg, qua a dom",11:00-00:00,"seg,qua a dom",11:00-00:00,"dois turnos seg e qua a dom (11:00-14:00/15:00 e 17:30-00:00), ter fechado"
+75,Estância Agro Grill Bar & Restaurante,gastronomia,OK,todos os dias,10:00-00:00,todos os dias,10:00-00:00,sem alteracao de turno
+76,Restaurante Colher de Pau,gastronomia,OK,todos os dias,11:00-14:00,todos os dias,11:00-14:00,sem alteracao de turno
+77,Filé Grill - Restaurante e Jantinha,gastronomia,OK,seg a sab,11:00-22:30,seg a sab,11:00-22:30,"seg 11:00-13:45, ter a sab 11:00-13:45 e 18:30-22:30"
+78,Quintal do Lago,gastronomia,OK,seg a sab,17:00-00:00,seg a sab,17:00-00:00,"seg a sex 17:00-00:00, sab 12:00-19:00"
+79,Restaurante Alecrim,gastronomia,OK,seg a sab,11:00-14:00,seg a sab,11:00-14:00,
+80,Caseiro Restaurante - comida caseira feita na hora,gastronomia,OK,todos os dias,10:30-14:30,todos os dias,10:15-14:30,"seg a qui e dom 10:15-14:30, sex e sab 10:30-14:30"
+81,Comida 100% Caseira,gastronomia,OK,seg a sab,11:00-14:00,seg a sab,11:00-14:00,
+82,Cheiro Verde Comida Caseira,gastronomia,OK,seg a sab,11:00-14:00,seg a sab,11:00-14:00,
+83,Restaurante Comida Caseira Família SM,gastronomia,OK,seg a sab,10:30-14:00,seg a sab,10:30-14:00,
+84,Restaurante Recanto Caseiro,gastronomia,OK,seg a sab,11:00-14:00,seg a sab,11:00-14:00,
+85,Yard Burguer - O verdadeiro Hambúrguer artesanal,gastronomia,OK,todos os dias,10:30-23:20,todos os dias,10:30-23:20,"seg 10:30-14:00, ter a sab 10:30-23:20, dom 18:00-23:20"
+86,Rancheiro Hamburgueria Artesanal,gastronomia,OK,ter a dom,18:30-23:00,ter a dom,18:30-23:00,
+89,Route64 Burger,gastronomia,OK,"seg, qua a dom",18:00-23:00,"seg,qua a dom",18:00-23:00,horario confirmado
+90,Jantinha do Rogério,gastronomia,OK,seg a sab,16:00-03:00,seg a sab,16:00-03:00,"seg a qua 16:00-01:00, qui a sab 16:00-03:00"
+91,Jantinha JM,gastronomia,OK,seg a sab,18:00-00:00,seg a sab,18:00-00:00,horario confirmado
+92,GMG - Espetos & Jantinhas,gastronomia,OK,ter a dom,18:00-00:00,ter a dom,18:00-00:00,horario confirmado
+93,Jantinha e Prosa,gastronomia,OK,seg a sex,18:00-22:30,seg a sex,18:00-22:30,horario confirmado
+94,Jantinha la no Leandro,gastronomia,OK,todos os dias,18:00-23:00,todos os dias,18:00-23:00,horario confirmado
+100,Buriti Shopping Rio Verde,compras,OK,todos os dias,10:00-22:00,todos os dias,10:00-22:00,"seg a sab 10:00-22:00, dom 11:00-22:00"
+101,Shopping Rio Verde,compras,OK,todos os dias,10:00-22:00,todos os dias,10:00-22:00,"seg a sab 10:00-22:00, dom 11:00-22:00"
+113,Viv'art Escola de Dança,danca,OK,seg a sex,08:00-22:00,seg a sex,08:00-22:00,Dois turnos: 08:00-12:00 e 14:00-22:00
+115,Biblioteca Pública Municipal Rosulino Campos,leitura,OK,seg a sex,08:00-17:30,seg a sex,08:00-17:30,Horário oficial confirmado
+118,Mexicano’s Food,gastronomia,OK,todos os dias,10:00-23:00,todos os dias,10:00-23:00,Seg a sex em dois turnos (10:00-14:30 e 17:00-23:00); sab e dom 17:00-23:00
+120,Sr. Samurai Japonês Rio Verde,gastronomia,OK,todos os dias,11:00-22:45,todos os dias,11:00-22:45,Dois turnos: 11:00-14:00 e 17:30-22:45
+121,Sansei Restaurante japonês,gastronomia,OK,ter a dom,18:30-23:00,ter a dom,18:30-23:00,sex e sab fecha 00:00
+122,Festival sushi,gastronomia,OK,todos os dias,18:30-23:00,todos os dias,18:30-23:00,sab fecha 00:00
+123,NARDELA BURGUER,gastronomia,OK,todos os dias,18:00-00:00,todos os dias,18:00-00:00,
+124,Duque Hamburgueria,gastronomia,OK,todos os dias,18:00-23:00,todos os dias,18:00-23:00,
+125,Duque Pizzaria,gastronomia,OK,todos os dias,18:00-23:30,todos os dias,18:00-23:30,
+126,La Brasiliana Pizzaria e Restaurante,gastronomia,OK,todos os dias,18:00-23:30,todos os dias,18:00-23:30,
+127,Restaurante Sabores de Portugal,gastronomia,OK,ter a sab,18:00-00:00,ter a sab,18:00-00:00,
+128,Big Pastéis,gastronomia,OK,ter a dom,18:00-23:00,ter a dom,18:00-23:00,dom abre 14:00
+129,La Casa de Pastel,gastronomia,OK,dom a sex,18:00-23:00,dom a sex,18:00-23:00,seg abre 18:30; sex e dom fecha 00:00
+130,Point Pasteis Lanches e Sorveteria,gastronomia,OK,todos os dias,14:00-00:30,todos os dias,14:00-00:30,sab e dom abre 16:00
+131,Senhor Pastel,gastronomia,OK,seg a sab,08:00-22:00,seg a sab,08:00-22:00,sem alteracao
+132,Casa Vêneto Gastronomia,gastronomia,OK,seg a sab,19:00-23:00,seg a sab,19:00-23:00,sem alteracao
+133,Sardelari Massas Artesanais,gastronomia,OK,qui a dom,19:30-00:00,qui a dom,19:30-00:00,sem alteracao
+134,Manjericão Massas Finas,gastronomia,OK,todos os dias,09:00-20:00,todos os dias,09:00-20:00,"seg a sex 09:00-20:00, sab 09:00-14:00, dom 10:00-13:00"
+136,Hora do Peixe,gastronomia,OK,todos os dias,09:00-23:30,todos os dias,09:00-23:30,"seg a sex 09:00-23:30, sab e dom em 2 turnos (09:00-15:00 e 17:30-23:30)"
+138,Bom Churrasco,gastronomia,OK,todos os dias,10:30-14:00,todos os dias,10:30-14:00,sem alteracao
+139,Papa´s Grill,gastronomia,OK,todos os dias,17:30-00:00,todos os dias,17:30-00:00,sem alteracao
+140,Bar e Restaurante do Gaúcho,gastronomia,OK,ter a dom,11:00-23:30,ter a dom,11:00-23:30,"ter a sex em 2 turnos (11:00-14:00 e 18:00-23:30), sab e dom 11:00-23:30"
+141,Fut Beach,esporte,OK,seg a sab,00:00-23:59,seg a sab,00:00-23:59,"seg a sab 24h, dom fechado"
+142,Arena Minelli,esporte,OK,seg a sab,06:00-22:00,seg a sab,06:00-22:00,
+143,40 Graus Sports,esporte,OK,todos os dias,17:00-22:00,todos os dias,17:00-22:00,qui 14:00 as 22:00
+144,Vólus Arena,esporte,OK,todos os dias,06:00-00:00,todos os dias,06:00-00:00,
+146,Módulo Esportivo,esporte,OK,todos os dias,08:00-23:00,todos os dias,08:00-23:00,
+147,Ginásio Heráclito Lima,esporte,OK,"sab,dom",08:00-17:00,"sab,dom",08:00-17:00,
+148,Gianotti Tênis,esporte,OK,todos os dias,06:00-22:00,todos os dias,06:00-22:00,
+149,CLUBE DO SQUASH RV-GO,esporte,OK,seg a sab,06:00-21:00,seg a sab,06:00-21:00,sab 09:00 as 13:00
+150,Arena Gianotti,esporte,OK,seg a sab,05:00-22:00,seg a sab,05:00-22:00,

@@ -81,6 +81,7 @@ class Parada(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     utilidade: dict = Field(default_factory=dict, description="Nota da função de utilidade e de cada critério")
+    alternativas: List[dict] = Field(default_factory=list, description="Até 2 opções da mesma categoria para trocar no lugar")
 
 
 class Bloco(BaseModel):
@@ -100,6 +101,8 @@ class Roteiro(BaseModel):
     paradas_com_carro: int = 0
     verificacoes: List[str] = Field(default_factory=list)
     avisos: List[str] = Field(default_factory=list)
+    alertas_topo: List[dict] = Field(default_factory=list, description="Alertas prioritários no topo com períodos sugeridos")
+    sugestao_lacuna: Optional[dict] = Field(default=None, description="Sugestão de atividade antes da 1ª parada quando ela abre mais tarde")
 
 
 class Etapa(BaseModel):

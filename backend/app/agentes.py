@@ -172,7 +172,7 @@ def gerar_roteiro_com_agentes(base: BaseAtrativos, perfil: Perfil,
     local = provedor == "ollama"
     # Modelo local: menos candidatos e menos escolhas, para caber num prompt curto e responder rápido
     candidatos = candidatos_diversos(base, perfil, k=min(14, 6 + 3 * n_janelas) if local else min(30, 8 + 5 * n_janelas))
-    if len(candidatos) < 4:
+    if not perfil.interesses and len(candidatos) < 4:
         candidatos += [r for r in base.buscar("passeio turismo cidade parque praça", None, k=20)
                        if r["id"] not in {c["id"] for c in candidatos}]
     ids_validos = [c["id"] for c in candidatos]
@@ -206,7 +206,7 @@ def gerar_roteiro_com_agentes(base: BaseAtrativos, perfil: Perfil,
         "Perfil do visitante:\n###\n" + perfil_txt + "\n###\n"
         "Lugares recuperados da base (use SOMENTE estes):\n###\n" + _tabela(candidatos, local) + "\n###\n"
         f"Escolha até {quantos} lugares que combinam com o perfil, funcionam nos dias e períodos do passeio. "
-        "Coloque primeiro os mais importantes.",
+        "Coloque primeiro os mais importantes. Para parques e praças, sugira no motivo que é um ótimo lugar para ler, fazer piquenique e descansar.",
         "Somente linhas no formato: id | motivo curto. Exemplo:\n031 | cachoeira para começar o dia na natureza",
         sufixo,
     )
@@ -289,7 +289,7 @@ def gerar_roteiro_com_agentes(base: BaseAtrativos, perfil: Perfil,
         str(final.get("resumo") or "Um roteiro montado a partir das suas escolhas."),
         [str(v) for v in final.get("verificacoes", []) or []][:6],
         avisos + [str(a) for a in final.get("avisos", []) or []][:2],
-        perfil,
+        perfil, base,
     )
     etapas = [Etapa(agente="Pesquisador", saida=saida_pesquisa),
               Etapa(agente="Planejador", saida=saida_plano),

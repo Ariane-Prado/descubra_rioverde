@@ -135,6 +135,11 @@ def saude():
             "gemini_configurado": bool(os.getenv("GEMINI_API_KEY"))}
 
 
+@app.get("/api/conexao")
+def conexao():
+    return {"online": _internet_ok()}
+
+
 @app.get("/api/interesses")
 def interesses():
     return [{"id": k, "nome": v["nome"]} for k, v in INTERESSES.items()]
@@ -173,6 +178,12 @@ def gerar_roteiro(perfil: Perfil):
     erros: list[Etapa] = []
 
     if modo != "offline":
+        # Pré-checagem rápida: se nenhum local dos interesses escolhidos abre nesse dia/período,
+        # evita gastar tempo chamando Gemini/Ollama à toa e já devolve o aviso com períodos sugeridos.
+        if perfil.interesses:
+            previa = planejar_offline(base, perfil)
+            if previa.total_paradas == 0:
+                return RespostaRoteiro(modo="offline", roteiro=previa, etapas=[])
         if modo in ("agentes", "gemini") and os.getenv("GEMINI_API_KEY"):
             if _internet_ok():
                 resposta = _tentar("gemini", perfil, avisos, erros)

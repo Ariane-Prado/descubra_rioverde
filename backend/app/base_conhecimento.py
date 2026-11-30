@@ -55,13 +55,22 @@ def distancia_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * r * math.asin(math.sqrt(a)) * 1.3
 
 
-def trajeto(km: float) -> tuple[int, str]:
-    """Tempo e texto do deslocamento entre duas paradas."""
-    if km <= 0.8:
-        minutos = max(3, round(km / 4.5 * 60))
-        return minutos, f"{minutos} min a pé"
-    minutos = max(5, round(km / 30 * 60) + 3)  # carro/aplicativo na cidade, com tempo para estacionar
-    return minutos, f"{minutos} min de trajeto"
+def _fmt_min(minutos: int) -> str:
+    if minutos < 60:
+        return f"{minutos} min"
+    h, m = divmod(minutos, 60)
+    return f"{h}h{m:02d}" if m else f"{h}h"
+
+
+def trajeto(km: float, origem: str = "") -> tuple[int, str]:
+    """Tempo (em minutos, para agendamento) e texto com trajeto de carro e a pé."""
+    min_pe = max(5, round(km / 4.5 * 60))
+    min_carro = max(12, round(km / 22 * 60) + 8)  # carro/aplicativo com margem de trânsito e estacionamento
+    desloc = min_pe if km <= 0.6 else min_carro
+    km_txt = f"{km:.1f}".replace(".", ",")
+    prefixo = f"{origem}: " if origem else ""
+    texto = f"{prefixo}{km_txt} km · {_fmt_min(min_carro)} de carro · {_fmt_min(min_pe)} a pé"
+    return desloc, texto
 
 
 def ler_dias(texto: str) -> Set[int]:
