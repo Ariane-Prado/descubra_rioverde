@@ -60,7 +60,7 @@ CENARIOS = {
     "C2": {"descricao": "domingo, restrição de abertura",
            "perfil": {"interesses": ["historia", "parques", "cafes"], "dias": 1, "dia_semana": "dom", "periodos": ["manha", "tarde"]}},
     "C3": {"descricao": "noite + vida noturna",
-           "perfil": {"interesses": ["barzinho", "jantar", "vida_noturna"], "dias": 1, "dia_semana": "sab", "periodos": ["noite"]}},
+           "perfil": {"interesses": ["barzinho", "gastronomia", "vida_noturna"], "dias": 1, "dia_semana": "sab", "periodos": ["noite"]}},
     "C4": {"descricao": "múltiplos dias, sem repetição",
            "perfil": {"interesses": ["gastronomia", "parques", "compras", "cafes"], "dias": 3, "dia_semana": "sex",
                       "periodos": ["manha", "tarde", "noite"]}},

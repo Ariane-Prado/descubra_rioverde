@@ -49,7 +49,7 @@ A planilha pode ser editada no Google Sheets ou no Excel e exportada como **CSV 
 |---|---|---|
 | `id` | sim | Identificador único: `001`, `002`… |
 | `nome` | sim | Nome do local (ex.: `Domah`) |
-| `categoria` | sim | Uma das opções: `gastronomia`, `barzinho`, `pesca`, `cachoeiras`, `parques`, `historia`, `cafes`, `compras`, `jantar`, `esporte`, `vida_noturna` |
+| `categoria` | sim | Uma das opções: `gastronomia`, `barzinho`, `pesca`, `cachoeiras`, `parques`, `historia`, `cultura`, `danca`, `leitura`, `cafes`, `compras`, `esporte`, `vida_noturna` |
 | `descricao` | sim | Breve descrição (1 frase). É utilizada tanto na busca semântica quanto pelos agentes de IA |
 | `latitude`, `longitude` | sim | Coordenadas obtidas no Google Maps (ex.: `-17.7923` e `-50.9192`) |
 | `dias_funcionamento` | sim | Ex.: `todos os dias`, `ter a dom`, `qui a sab`, `sex,sab` |

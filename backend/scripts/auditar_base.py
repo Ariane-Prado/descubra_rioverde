@@ -182,7 +182,7 @@ def auditar(caminho: Path | str = CAMINHO_PADRAO) -> dict:
         if "jantar" in ref and fecha < 19 * 60 + 30:
             achados.append(_achado("jantar_fora_do_horario", "media", [r["id"]],
                                    f"{r['nome']}: serve_refeicao={ref} mas fecha às {r['horario_fechamento']}"))
-        if r["categoria"] in ("gastronomia", "jantar") and not ref:
+        if r["categoria"] == "gastronomia" and not ref:
             achados.append(_achado("restaurante_sem_refeicao", "baixa", [r["id"]],
                                    f"{r['nome']}: categoria {r['categoria']} com serve_refeicao=nao"))
         tags = normalizar(r["tags"])

@@ -69,6 +69,11 @@ hr { border: 0; height: 1px; background: var(--linha); margin: 14px 0 10px; }
 .per.on::after { top: 50%; right: 10px; margin-top: -8.5px; }
 textarea { width: 100%; border: 1.5px solid var(--linha); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; line-height: 1.35; resize: vertical; height: 50px; min-height: 44px; }
 textarea:focus, .outro:focus-within { border-color: var(--verde); outline: none; }
+.subopcoes { margin-top: 10px; padding: 10px 12px; border: 1.5px solid var(--linha); border-radius: 12px; background: var(--fundo); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: #fff; color: var(--tinta); border: 1.5px solid var(--linha); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; }
+.chip:hover { border-color: var(--verde); }
+.chip.on { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
 .erro { color: #B3261E; font-weight: 600; font-size: 13.5px; margin: 10px 0 0; }
 .acao { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .botao { background: var(--abobora); color: var(--verde-escuro); border: 0; font-size: 15.5px; font-weight: 700; padding: 11px 32px; border-radius: 999px; letter-spacing: -.2px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }

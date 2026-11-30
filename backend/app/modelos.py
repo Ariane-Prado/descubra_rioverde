@@ -6,18 +6,33 @@ from pydantic import BaseModel, Field
 # Interesses que aparecem como blocos no formulário.
 # categorias = valores aceitos na coluna "categoria" da planilha; termos = palavras usadas na busca.
 INTERESSES = {
-    "gastronomia": {"nome": "Gastronomia", "categorias": ["gastronomia"], "termos": "gastronomia restaurante comida almoço culinária típica regional italiana japonesa churrasco"},
+    "gastronomia": {"nome": "Gastronomia", "categorias": ["gastronomia"], "termos": "gastronomia restaurante comida almoço jantar culinária típica regional goiana italiana japonesa mexicana portuguesa árabe frutos do mar hambúrguer hamburgueria pizza pizzaria churrasco pastel pastelaria vinho adega wine bar"},
     "barzinho": {"nome": "Barzinho e violão", "categorias": ["barzinho"], "termos": "bar barzinho música ao vivo violão happy hour"},
     "pesca": {"nome": "Pesca", "categorias": ["pesca"], "termos": "pesca pesque-pague pesqueiro rio peixe"},
     "cachoeiras": {"nome": "Cachoeiras", "categorias": ["cachoeiras"], "termos": "cachoeira banho trilha natureza"},
     "parques": {"nome": "Parques e lagos", "categorias": ["parques"], "termos": "parque lago caminhada ar livre piquenique pôr do sol"},
     "historia": {"nome": "História e fé", "categorias": ["historia"], "termos": "igreja patrimônio histórico tombado museu casarão"},
+    "cultura": {"nome": "Cultura e artes", "categorias": ["cultura", "danca", "leitura"], "termos": "cultura teatro espetáculo dança leitura biblioteca livraria arte exposição"},
     "cafes": {"nome": "Cafés e doces", "categorias": ["cafes"], "termos": "café doce sorvete sorveteria confeitaria"},
     "compras": {"nome": "Compras", "categorias": ["compras"], "termos": "shopping loja feira artesanato compras"},
-    "jantar": {"nome": "Jantar especial", "categorias": ["jantar"], "termos": "jantar restaurante especial noite"},
-    "esporte": {"nome": "Esporte", "categorias": ["esporte"], "termos": "esporte clube quadra estádio"},
+    "esporte": {"nome": "Esporte", "categorias": ["esporte"], "termos": "esporte clube quadra estádio arena beach tennis futevôlei society futebol ginásio"},
     "familia": {"nome": "Passeio em família", "categorias": [], "termos": "família crianças parquinho brinquedo"},
     "vida_noturna": {"nome": "Vida noturna", "categorias": ["vida_noturna"], "termos": "balada boate festa noite dançar"},
+}
+
+# Subtipos opcionais quando o visitante marca "Gastronomia".
+TIPOS_GASTRONOMIA = {
+    "caseira": {"nome": "Caseira / Goiana", "termos": "comida caseira comida goiana jantinha espetinho buffet"},
+    "churrasco": {"nome": "Churrasco", "termos": "churrascaria churrasco picanha parrilla steakhouse carne"},
+    "hamburguer": {"nome": "Hambúrguer", "termos": "hambúrguer hamburgueria burger artesanal smash"},
+    "pizza": {"nome": "Pizza", "termos": "pizza pizzaria forneria rodízio"},
+    "japonesa": {"nome": "Japonesa", "termos": "japonesa sushi temaki sashimi oriental"},
+    "mexicana": {"nome": "Mexicana", "termos": "mexicana tex-mex tacos burritos nachos"},
+    "italiana": {"nome": "Italiana / Massas", "termos": "italiana massas cantina risotto"},
+    "portuguesa": {"nome": "Portuguesa", "termos": "portuguesa bacalhau"},
+    "pastelaria": {"nome": "Pastelaria", "termos": "pastel pastelaria"},
+    "peixes": {"nome": "Peixes / Frutos do mar", "termos": "peixe frutos do mar peixaria"},
+    "arabe": {"nome": "Árabe", "termos": "árabe esfiha esfiharia"},
 }
 
 PERIODOS = {
@@ -34,6 +49,7 @@ class Perfil(BaseModel):
     """Escolhas feitas pelo visitante no formulário."""
 
     interesses: List[str] = Field(default_factory=list, description="Ids dos blocos escolhidos, ex.: pesca, cachoeiras")
+    tipos_gastronomia: List[str] = Field(default_factory=list, description="Subtipos de gastronomia escolhidos, ex.: japonesa, pizza")
     outro: str = Field("", description="Texto do bloco 'Outro'")
     dias: int = Field(1, ge=1, le=3)
     dia_semana: str = Field("sex", description="seg | ter | qua | qui | sex | sab | dom")
